@@ -1,0 +1,146 @@
+"use client"
+
+import { useState } from "react"
+import { ArrowRight, Check } from "lucide-react"
+import { Logo } from "@/components/logo"
+
+export function SiteFooter() {
+  const [sent, setSent] = useState(false)
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setSent(true)
+  }
+
+  return (
+    <footer
+      id="contacto"
+      className="bg-[oklch(0.16_0.006_285)] text-[oklch(0.97_0_0)]"
+    >
+      <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="grid gap-14 lg:grid-cols-2">
+          {/* left: pitch */}
+          <div>
+            <Logo variant="light" className="text-2xl" />
+            <h2 className="mt-8 text-balance text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">
+              ¿Qué desafío quieres{" "}
+              <span className="text-primary">resolver</span>?
+            </h2>
+            <p className="mt-4 max-w-md text-pretty leading-relaxed text-white/60">
+              Cuéntanos el problema. Un ingeniero —no un comercial— revisará tu
+              caso y te responderá con una primera lectura técnica.
+            </p>
+
+            <div className="mt-10 space-y-3 text-sm text-white/50">
+              <p className="font-mono">// respuesta en menos de 48h</p>
+              <p>ingenieria@akka.dev</p>
+            </div>
+          </div>
+
+          {/* right: form */}
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-7 md:p-8">
+            {sent ? (
+              <div className="flex h-full min-h-[320px] flex-col items-center justify-center text-center">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                  <Check className="h-6 w-6" />
+                </span>
+                <p className="mt-5 text-lg font-semibold">Mensaje recibido.</p>
+                <p className="mt-2 max-w-xs text-sm text-white/60">
+                  Gracias. Revisaremos tu desafío y te contactaremos en breve.
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <Field label="Nombre completo" htmlFor="name">
+                  <input
+                    id="name"
+                    name="name"
+                    required
+                    autoComplete="name"
+                    placeholder="Tu nombre"
+                    className="form-input"
+                  />
+                </Field>
+                <Field label="Correo electrónico empresarial" htmlFor="email">
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder="nombre@empresa.com"
+                    className="form-input"
+                  />
+                </Field>
+                <Field label="¿Qué desafío quieres resolver?" htmlFor="challenge">
+                  <textarea
+                    id="challenge"
+                    name="challenge"
+                    required
+                    rows={4}
+                    placeholder="Describe el cuello de botella o la plataforma que necesitas…"
+                    className="form-input resize-none"
+                  />
+                </Field>
+
+                <button
+                  type="submit"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110"
+                >
+                  Enviar desafío
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-20 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/40 sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} akka. Todos los derechos reservados.</p>
+          <p className="font-mono">Infraestructura de software a medida.</p>
+        </div>
+      </div>
+
+      <style>{`
+        .form-input {
+          width: 100%;
+          border-radius: 0.5rem;
+          border: 1px solid rgba(255,255,255,0.12);
+          background: rgba(255,255,255,0.04);
+          padding: 0.7rem 0.85rem;
+          font-size: 0.875rem;
+          color: oklch(0.97 0 0);
+          outline: none;
+          transition: border-color .2s, box-shadow .2s;
+        }
+        .form-input::placeholder { color: rgba(255,255,255,0.35); }
+        .form-input:focus {
+          border-color: var(--primary);
+          box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 25%, transparent);
+        }
+      `}</style>
+    </footer>
+  )
+}
+
+function Field({
+  label,
+  htmlFor,
+  children,
+}: {
+  label: string
+  htmlFor: string
+  children: React.ReactNode
+}) {
+  return (
+    <div>
+      <label
+        htmlFor={htmlFor}
+        className="mb-2 block text-xs font-medium uppercase tracking-wide text-white/50"
+      >
+        {label}
+      </label>
+      {children}
+    </div>
+  )
+}
