@@ -19,12 +19,46 @@ export function SiteFooter() {
     const formData = new FormData(e.currentTarget)
 
     try {
+      // 1. Validamos el captcha en el servidor
       const result = await submitContactForm(formData)
       
       if (result?.error) {
         setErrorMsg(result.error)
-      } else if (result?.success) {
-        setSent(true)
+        setIsSubmitting(false)
+        return
+      }
+      
+      if (result?.success) {
+        // 2. Si el captcha es válido, enviamos el formulario desde el cliente
+        const name = formData.get("name")
+        const email = formData.get("email")
+        const challenge = formData.get("challenge")
+
+        const fsResponse = await fetch("https://formsubmit.co/ajax/alvaro.ramayo@akka.com.ar", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            Nombre: name,
+            Email: email,
+            Desafío: challenge,
+            _subject: `Nuevo desafío de ${name}`,
+          }),
+        })
+
+        const fsData = await fsResponse.json().catch(() => ({}))
+
+        if (!fsResponse.ok || fsData.success === "false") {
+          if (fsData.message && fsData.message.includes("Activation")) {
+            setErrorMsg("Formulario no activado. Revisa la bandeja de alvaro.ramayo@akka.com.ar para activar FormSubmit.")
+          } else {
+            setErrorMsg(`Hubo un problema: ${fsData.message || "Error al enviar a FormSubmit"}`)
+          }
+        } else {
+          setSent(true)
+        }
       }
     } catch (error: any) {
       console.error("Error al enviar el formulario", error)
