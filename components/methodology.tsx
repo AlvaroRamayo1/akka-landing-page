@@ -1,4 +1,24 @@
-import { ScanSearch, Boxes, Code2, Rocket } from "lucide-react"
+import {
+  ScanSearch,
+  Boxes,
+  Code2,
+  Rocket,
+  PenTool,
+  TerminalSquare,
+  TestTube2,
+  ServerCog,
+  Wrench,
+  ChevronRight,
+} from "lucide-react"
+
+const lifecycle = [
+  { label: "Análisis", icon: ScanSearch },
+  { label: "Diseño", icon: PenTool },
+  { label: "Desarrollo", icon: TerminalSquare },
+  { label: "Pruebas", icon: TestTube2 },
+  { label: "Implementación", icon: ServerCog },
+  { label: "Mantenimiento", icon: Wrench },
+]
 
 const phases = [
   {
@@ -65,6 +85,41 @@ export function Methodology() {
               <span className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />
             </div>
           ))}
+        </div>
+
+        <div className="mt-20">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
+            Ciclo de vida del software
+          </p>
+          <p className="mt-3 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
+            Cada fase se ejecuta sobre un proceso continuo y verificable que
+            acompaña a tu plataforma de principio a fin.
+          </p>
+
+          <ol className="mt-8 flex flex-wrap items-stretch gap-3">
+            {lifecycle.map((step, i) => (
+              <li key={step.label} className="flex items-center gap-3">
+                <div className="group flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 transition-colors hover:border-primary">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-md bg-secondary text-muted-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                    <step.icon className="h-4 w-4" strokeWidth={1.75} />
+                  </span>
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-sm font-semibold tracking-tight">
+                    {step.label}
+                  </span>
+                </div>
+                {i < lifecycle.length - 1 && (
+                  <ChevronRight
+                    className="h-4 w-4 shrink-0 text-primary/60"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                )}
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
