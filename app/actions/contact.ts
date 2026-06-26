@@ -40,6 +40,8 @@ export async function submitContactForm(formData: FormData) {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
+          Origin: "https://akka.com.ar",
+          Referer: "https://akka.com.ar/",
         },
         body: JSON.stringify({
           Nombre: name,
@@ -50,13 +52,21 @@ export async function submitContactForm(formData: FormData) {
       }
     )
 
-    if (!formSubmitResponse.ok) {
-      throw new Error("Error al enviar a FormSubmit")
+    const responseData = await formSubmitResponse.json().catch(() => ({}))
+    console.log("FormSubmit response:", responseData)
+
+    if (!formSubmitResponse.ok || responseData.success === "false") {
+      throw new Error(responseData.message || "Error al enviar a FormSubmit")
     }
 
     return { success: true }
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error al enviar el formulario", error)
+    
+    if (error.message && error.message.includes("Activation")) {
+      return { error: "Formulario no activado. Revisa la bandeja de alvaro.ramayo@akka.com.ar para activar FormSubmit." }
+    }
+
     return { error: "Hubo un problema al enviar el formulario. Intenta de nuevo más tarde." }
   }
 }
