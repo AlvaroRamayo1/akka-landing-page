@@ -17,7 +17,7 @@ export function SiteFooter() {
       id="contacto"
       className="bg-[oklch(0.16_0.006_285)] text-[oklch(0.97_0_0)]"
     >
-      <div className="mx-auto max-w-6xl px-6 py-24">
+      <div className="mx-auto max-w-6xl px-6 pt-24 pb-16">
         <div className="grid gap-14 lg:grid-cols-2">
           {/* left: pitch */}
           <div>
@@ -78,7 +78,7 @@ export function SiteFooter() {
                     name="challenge"
                     required
                     rows={4}
-                    placeholder="Describe el cuello de botella o la plataforma que necesitas…"
+                    placeholder="Describe la plataforma que necesitas…"
                     className="form-input resize-none"
                   />
                 </Field>
@@ -94,8 +94,10 @@ export function SiteFooter() {
             )}
           </div>
         </div>
+      </div>
 
-        <div className="mt-20 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/40 sm:flex-row sm:items-center">
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 py-6 text-sm text-white/40 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} akka. Todos los derechos reservados.</p>
           <p className="font-mono">Infraestructura de software a medida.</p>
         </div>
