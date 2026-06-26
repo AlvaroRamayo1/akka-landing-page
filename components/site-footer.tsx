@@ -26,9 +26,9 @@ export function SiteFooter() {
       } else if (result?.success) {
         setSent(true)
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error al enviar el formulario", error)
-      setErrorMsg("Hubo un problema al enviar el formulario. Intenta de nuevo más tarde.")
+      setErrorMsg(`Hubo un problema (Frontend): ${error.message || 'Error desconocido'}`)
     } finally {
       setIsSubmitting(false)
     }

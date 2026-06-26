@@ -67,6 +67,7 @@ export async function submitContactForm(formData: FormData) {
       return { error: "Formulario no activado. Revisa la bandeja de alvaro.ramayo@akka.com.ar para activar FormSubmit." }
     }
 
-    return { error: "Hubo un problema al enviar el formulario. Intenta de nuevo más tarde." }
+    // Devuelve el mensaje exacto para depuración
+    return { error: `Hubo un problema (Backend): ${error.message}` }
   }
 }
