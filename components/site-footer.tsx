@@ -50,7 +50,7 @@ export function SiteFooter() {
         <div className="grid gap-14 lg:grid-cols-2">
           {/* left: pitch */}
           <div>
-            <Logo variant="light" className="text-2xl" />
+            <Logo className="text-2xl text-white" />
             <h2 className="mt-8 text-balance text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">
               ¿Qué desafío quieres{" "}
               <span className="text-primary">resolver</span>?
