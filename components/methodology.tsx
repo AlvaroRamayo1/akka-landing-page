@@ -87,7 +87,7 @@ export function Methodology() {
           ))}
         </div>
 
-        <div className="mt-20">
+        <div className="mt-20 flex flex-col items-center text-center">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
             Ciclo de vida del software
           </p>
@@ -96,7 +96,7 @@ export function Methodology() {
             acompaña a tu plataforma de principio a fin.
           </p>
 
-          <ol className="mt-8 flex items-stretch gap-1.5 overflow-x-auto sm:gap-2">
+          <ol className="mt-8 flex max-w-full flex-wrap items-stretch justify-center gap-1.5 overflow-x-auto sm:gap-2">
             {lifecycle.map((step, i) => (
               <li key={step.label} className="flex items-center gap-1.5 sm:gap-2">
                 <div className="group flex shrink-0 items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-2 transition-colors hover:border-primary">
