@@ -10,26 +10,17 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'akka — Infraestructura de software a medida',
+  title: 'akka',
   description:
     'Diseñamos, desarrollamos y escalamos las plataformas que tu negocio necesita para operar sin fricciones.',
   generator: 'v0.app',
   icons: {
     icon: [
       {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
+        url: '/square.png',
       },
     ],
-    apple: '/apple-icon.png',
+    apple: '/square.png',
   },
 }
 
