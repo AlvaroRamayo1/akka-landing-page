@@ -9,6 +9,17 @@ export function SiteFooter() {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+
+    const formData = new FormData(e.currentTarget)
+    const name = formData.get("name")
+    const email = formData.get("email")
+    const challenge = formData.get("challenge")
+
+    const subject = encodeURIComponent(`Nuevo desafío de ${name}`)
+    const body = encodeURIComponent(`Nombre: ${name}\nEmail: ${email}\n\nDesafío:\n${challenge}`)
+
+    window.location.href = `mailto:alvaro.ramayo@akka.com.ar?subject=${subject}&body=${body}`
+
     setSent(true)
   }
 
@@ -33,7 +44,7 @@ export function SiteFooter() {
 
             <div className="mt-10 space-y-3 text-sm text-white/50">
               <p className="font-mono">// respuesta en menos de 48h</p>
-              <p>ingenieria@akka.dev</p>
+              <p>alvaro.ramayo@akka.com.ar</p>
             </div>
           </div>
 
