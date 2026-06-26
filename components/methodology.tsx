@@ -96,23 +96,20 @@ export function Methodology() {
             acompaña a tu plataforma de principio a fin.
           </p>
 
-          <ol className="mt-8 flex flex-wrap items-stretch gap-3">
+          <ol className="mt-8 flex items-stretch gap-1.5 overflow-x-auto sm:gap-2">
             {lifecycle.map((step, i) => (
-              <li key={step.label} className="flex items-center gap-3">
-                <div className="group flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 transition-colors hover:border-primary">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-md bg-secondary text-muted-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                    <step.icon className="h-4 w-4" strokeWidth={1.75} />
+              <li key={step.label} className="flex items-center gap-1.5 sm:gap-2">
+                <div className="group flex shrink-0 items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-2 transition-colors hover:border-primary">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary text-muted-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                    <step.icon className="h-3.5 w-3.5" strokeWidth={1.75} />
                   </span>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-sm font-semibold tracking-tight">
+                  <span className="whitespace-nowrap text-xs font-semibold tracking-tight">
                     {step.label}
                   </span>
                 </div>
                 {i < lifecycle.length - 1 && (
                   <ChevronRight
-                    className="h-4 w-4 shrink-0 text-primary/60"
+                    className="h-3.5 w-3.5 shrink-0 text-primary/60"
                     strokeWidth={2}
                     aria-hidden="true"
                   />
