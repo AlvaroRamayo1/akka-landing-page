@@ -91,10 +91,7 @@ export function Methodology() {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
             Ciclo de vida del software
           </p>
-          <p className="mt-3 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
-            Cada fase se ejecuta sobre un proceso continuo y verificable que
-            acompaña a tu plataforma de principio a fin.
-          </p>
+
 
           <ol className="mt-8 flex max-w-full flex-wrap items-stretch justify-center gap-1.5 overflow-x-auto sm:gap-2">
             {lifecycle.map((step, i) => (
