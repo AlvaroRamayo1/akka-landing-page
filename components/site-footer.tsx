@@ -1,41 +1,34 @@
 "use client"
 
 import { useState } from "react"
+import Script from "next/script"
 import { ArrowRight, Check } from "lucide-react"
 import { Logo } from "@/components/logo"
+import { submitContactForm } from "@/app/actions/contact"
 
 export function SiteFooter() {
   const [sent, setSent] = useState(false)
-
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [errorMsg, setErrorMsg] = useState("")
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setIsSubmitting(true)
+    setErrorMsg("")
 
     const formData = new FormData(e.currentTarget)
-    const name = formData.get("name")
-    const email = formData.get("email")
-    const challenge = formData.get("challenge")
 
     try {
-      await fetch("https://formsubmit.co/ajax/alvaro.ramayo@akka.com.ar", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          Nombre: name,
-          Email: email,
-          Desafío: challenge,
-          _subject: `Nuevo desafío de ${name}`,
-        }),
-      })
-      setSent(true)
+      const result = await submitContactForm(formData)
+      
+      if (result?.error) {
+        setErrorMsg(result.error)
+      } else if (result?.success) {
+        setSent(true)
+      }
     } catch (error) {
       console.error("Error al enviar el formulario", error)
-      // Opcionalmente manejar el error aquí
+      setErrorMsg("Hubo un problema al enviar el formulario. Intenta de nuevo más tarde.")
     } finally {
       setIsSubmitting(false)
     }
@@ -46,6 +39,7 @@ export function SiteFooter() {
       id="contacto"
       className="bg-[oklch(0.16_0.006_285)] text-[oklch(0.97_0_0)]"
     >
+      <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
       <div className="mx-auto max-w-6xl px-6 pt-24 pb-16">
         <div className="grid gap-14 lg:grid-cols-2">
           {/* left: pitch */}
@@ -111,6 +105,16 @@ export function SiteFooter() {
                     className="form-input resize-none"
                   />
                 </Field>
+
+                <div 
+                  className="cf-turnstile" 
+                  data-sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} 
+                  data-theme="dark"
+                ></div>
+
+                {errorMsg && (
+                  <p className="text-sm text-red-500 font-medium">{errorMsg}</p>
+                )}
 
                 <button
                   type="submit"
