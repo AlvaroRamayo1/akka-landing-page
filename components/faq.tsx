@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 const faqs = [
   {
     q: "¿Cómo garantizan la propiedad intelectual?",
-    a: "Todo el código y la arquitectura desarrollada te pertenecen al 100% desde el primer día de trabajo, bajo contratos claros de transferencia.",
+    a: "Garantizamos la seguridad jurídica de su inversión estructurando la propiedad intelectual desde los primeros procesos de consultoría. El cliente define el modelo de su preferencia: el uso del software mediante suscripción o la propiedad exclusiva del código con un servicio asociado de mantenimiento mensual.",
   },
   {
     q: "¿Cómo es la comunicación durante el proyecto?",
@@ -37,7 +37,7 @@ export function Faq() {
             Confianza, sin letra pequeña.
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            Resolvemos de forma directa las dudas críticas antes de empezar.
+            Resolvemos de forma directa las dudas antes de empezar.
           </p>
         </div>
 

@@ -39,7 +39,7 @@ export function Hero() {
               href="#contacto"
               className="group inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:shadow-[0_0_0_3px_var(--accent)] hover:brightness-110"
             >
-              Agendar una sesión técnica
+              Agendar una llamada técnica
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a

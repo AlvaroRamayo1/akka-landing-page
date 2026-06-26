@@ -25,7 +25,7 @@ const phases = [
     n: "01",
     icon: ScanSearch,
     title: "Diagnóstico de Arquitectura",
-    desc: "Analizamos el cuello de botella y mapeamos el sistema real antes de proponer una sola línea de código.",
+    desc: "Analizamos el problema y mapeamos el sistema real antes de proponer una sola línea de código.",
   },
   {
     n: "02",
@@ -59,8 +59,8 @@ export function Methodology() {
             Un enfoque metodológico, sin improvisación.
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            Cada proyecto avanza por fases verificables. Sabes exactamente en
-            qué punto está tu plataforma en todo momento.
+            Cada proyecto avanza por fases. Sabes exactamente en qué punto está
+            tu plataforma en todo momento.
           </p>
         </div>
 

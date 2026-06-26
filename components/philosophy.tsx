@@ -5,7 +5,7 @@ const principles = [
   },
   {
     k: "Asesoría exhaustiva",
-    v: "Decisiones técnicas basadas en tus objetivos de negocio, no en modas.",
+    v: "Decisiones técnicas basadas en tus objetivos de negocio.",
   },
   {
     k: "Rendimiento y escala",
@@ -26,8 +26,8 @@ export function Philosophy() {
           </h2>
           <p className="mt-5 text-pretty leading-relaxed text-muted-foreground">
             Varía según las necesidades específicas de cada proyecto. Realizamos
-            un asesoramiento personalizado y exhaustivo basado en las necesidades
-            técnicas y objetivos de negocio de cada cliente para garantizar
+            un asesoramiento personalizado basado en las necesidades técnicas y
+            objetivos de negocio de cada cliente para garantizar el mejor
             rendimiento y escalabilidad.
           </p>
 
