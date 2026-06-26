@@ -17,10 +17,10 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: '/square.png',
+        url: '/square.svg',
       },
     ],
-    apple: '/square.png',
+    apple: '/square.svg',
   },
 }
 

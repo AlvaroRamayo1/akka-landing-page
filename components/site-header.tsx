@@ -51,7 +51,7 @@ export function SiteHeader() {
           className="group inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
         >
           <span className="font-mono text-primary">[</span>
-          Hablar con un ingeniero
+          Agendá una reunión
           <span className="font-mono text-primary">]</span>
         </a>
       </div>
