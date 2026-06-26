@@ -7,20 +7,38 @@ import { Logo } from "@/components/logo"
 export function SiteFooter() {
   const [sent, setSent] = useState(false)
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    setIsSubmitting(true)
 
     const formData = new FormData(e.currentTarget)
     const name = formData.get("name")
     const email = formData.get("email")
     const challenge = formData.get("challenge")
 
-    const subject = encodeURIComponent(`Nuevo desafío de ${name}`)
-    const body = encodeURIComponent(`Nombre: ${name}\nEmail: ${email}\n\nDesafío:\n${challenge}`)
-
-    window.location.href = `mailto:alvaro.ramayo@akka.com.ar?subject=${subject}&body=${body}`
-
-    setSent(true)
+    try {
+      await fetch("https://formsubmit.co/ajax/alvaro.ramayo@akka.com.ar", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          Nombre: name,
+          Email: email,
+          Desafío: challenge,
+          _subject: `Nuevo desafío de ${name}`,
+        }),
+      })
+      setSent(true)
+    } catch (error) {
+      console.error("Error al enviar el formulario", error)
+      // Opcionalmente manejar el error aquí
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -96,10 +114,13 @@ export function SiteFooter() {
 
                 <button
                   type="submit"
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110"
+                  disabled={isSubmitting}
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
-                  Enviar desafío
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  {isSubmitting ? "Enviando..." : "Enviar desafío"}
+                  {!isSubmitting && (
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  )}
                 </button>
               </form>
             )}
