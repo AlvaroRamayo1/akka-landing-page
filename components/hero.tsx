@@ -19,10 +19,7 @@ export function Hero() {
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-36 md:grid-cols-2 md:pb-28 md:pt-44">
         <div>
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            Ingeniería de software de alta confianza
-          </div>
+
 
           <h1 className="text-balance font-sans text-5xl font-extrabold leading-[1.02] tracking-tight md:text-6xl lg:text-7xl">
             Infraestructura de <span className="text-primary">software</span> a{" "}
