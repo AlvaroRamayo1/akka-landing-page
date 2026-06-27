@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 const faqs = [
   {
     q: "¿Cómo garantizan la propiedad intelectual?",
-    a: "Garantizamos la seguridad jurídica de su inversión estructurando la propiedad intelectual desde los primeros procesos de consultoría. El cliente define el modelo de su preferencia: el uso del software mediante suscripción o la propiedad exclusiva del código con un servicio asociado de mantenimiento mensual.",
+    a: "Garantizamos la seguridad de su inversión estructurando la propiedad intelectual desde los primeros procesos de consultoría. El cliente define el modelo de su preferencia: el uso del software mediante suscripción o la propiedad exclusiva del código con un servicio asociado de mantenimiento mensual.",
   },
   {
     q: "¿Cómo es la comunicación durante el proyecto?",
@@ -20,6 +20,18 @@ const faqs = [
   {
     q: "¿Qué pasa después del despliegue?",
     a: "Entregamos documentación completa, observabilidad y pruebas. Podemos acompañarte en la operación o transferir el conocimiento a tu equipo.",
+  },
+  {
+    q: "¿Cuánto tiempo toma desarrollar una plataforma a medida?",
+    a: "El tiempo necesario varía en función de la complejidad y los requerimientos del sistema. No obstante, gracias a nuestro enfoque de desarrollo modular, procuramos entregar prototipos y versiones funcionales en plazos cortos. Esto nos permite mantener un progreso continuo y asegurarnos de que el producto comience a aportar valor lo antes posible.",
+  },
+  {
+    q: "¿Brindan soporte y mantenimiento una vez finalizado el desarrollo?",
+    a: "Por supuesto. Contamos con planes de soporte técnico y mantenimiento que garantizan el correcto funcionamiento de la plataforma a lo largo del tiempo. Nos encargamos de monitorear la infraestructura, aplicar actualizaciones de seguridad y, si lo deseas, desarrollar nuevas funcionalidades a medida que tu negocio evolucione.",
+  },
+  {
+    q: "¿Mi empresa necesita realmente una solución a medida o basta con un software genérico?",
+    a: "El software genérico (SaaS) es útil para procesos estándar, pero a menudo obliga a la empresa a adaptar su forma de trabajar a las limitaciones de la herramienta. Una solución a medida se diseña específicamente para adaptarse a tu modelo de negocio, ofreciendo mayor control, seguridad y una ventaja competitiva al resolver tus problemas operativos de forma precisa.",
   },
 ]
 

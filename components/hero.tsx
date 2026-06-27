@@ -31,7 +31,7 @@ export function Hero() {
 
           <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
             Diseñamos, desarrollamos y escalamos las plataformas que tu negocio
-            necesita para operar sin fricciones.
+            necesita para operar de manera eficiente.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">

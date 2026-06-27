@@ -25,25 +25,25 @@ const phases = [
     n: "01",
     icon: ScanSearch,
     title: "Diagnóstico de Arquitectura",
-    desc: "Analizamos el problema y mapeamos el sistema real antes de proponer una sola línea de código.",
+    desc: "Analizamos el problema y mapeamos el sistema real antes de proponer una sola línea de código. Llevamos a cabo una auditoría técnica profunda y un levantamiento detallado de requerimientos para comprender a fondo los desafíos particulares de tu empresa.",
   },
   {
     n: "02",
     icon: Boxes,
     title: "Prototipado Rápido",
-    desc: "Validación de lógica y flujos críticos antes de escribir código masivo, reduciendo el riesgo técnico.",
+    desc: "Validación de lógica y flujos críticos antes de escribir código masivo, reduciendo el riesgo técnico. Diseñamos interfaces y prototipos que te permiten visualizar cómo funcionará el producto final en las etapas iniciales del proyecto.",
   },
   {
     n: "03",
     icon: Code2,
     title: "Desarrollo Modular",
-    desc: "Código limpio, documentado y escalable. Componentes desacoplados que crecen con tu operación.",
+    desc: "Código limpio, documentado y escalable. Construimos componentes desacoplados que crecen con tu operación. Aplicamos estándares rigurosos de ingeniería para asegurar que el sistema sea fácil de mantener y esté preparado para futuras integraciones.",
   },
   {
     n: "04",
     icon: Rocket,
     title: "Despliegue e Inmunidad",
-    desc: "Pruebas de estrés y puesta en producción automatizada con observabilidad desde el día uno.",
+    desc: "Pruebas de estrés y puesta en producción automatizada con observabilidad desde el día uno. Supervisamos continuamente el rendimiento del sistema en vivo para asegurar una alta disponibilidad, proteger los datos y brindar una experiencia de usuario impecable.",
   },
 ]
 

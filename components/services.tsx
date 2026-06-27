@@ -4,22 +4,22 @@ const services = [
   {
     icon: Bot,
     title: "Agentes IA",
-    desc: "Agentes autónomos que razonan, deciden y ejecutan tareas complejas conectándose a tus datos y herramientas internas.",
+    desc: "Agentes autónomos que razonan, deciden y ejecutan tareas complejas al conectarse con tus datos y herramientas internas. Automatizan procesos repetitivos, lo que permite a tu equipo centrarse en tareas de mayor impacto y reduce considerablemente el margen de error operativo.",
   },
   {
     icon: MessagesSquare,
     title: "Chatbots Asistentes",
-    desc: "Asistentes conversacionales entrenados con tu conocimiento para atender clientes y soportar a tu equipo 24/7.",
+    desc: "Asistentes conversacionales entrenados con tu propia base de conocimiento, listos para atender a tus clientes o dar soporte interno las 24 horas del día. Mejoran los tiempos de respuesta y garantizan una atención precisa en todo momento, elevando la satisfacción del usuario.",
   },
   {
     icon: Database,
     title: "Sistemas ERP y de Gestión",
-    desc: "Plataformas a medida para centralizar inventario, ventas, finanzas y operación en un solo lugar confiable.",
+    desc: "Plataformas desarrolladas a medida para unificar el control de inventarios, ventas, finanzas y toda la operativa diaria en un sistema centralizado y confiable. Integramos paneles administrativos claros que facilitan la toma de decisiones estratégicas basadas en datos concretos.",
   },
   {
     icon: Workflow,
     title: "Integraciones y Automatizaciones",
-    desc: "Conectamos tus sistemas y eliminamos tareas manuales con flujos automatizados de extremo a extremo.",
+    desc: "Conectamos tus distintos sistemas informáticos para eliminar las tareas manuales a través de flujos automatizados de principio a fin. Garantizamos que la información viaje de manera segura y sincronizada entre todas tus aplicaciones, mejorando notablemente la productividad general.",
   },
 ]
 

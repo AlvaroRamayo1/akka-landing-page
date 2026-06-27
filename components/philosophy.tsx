@@ -1,15 +1,15 @@
 const principles = [
   {
     k: "Stack flexible",
-    v: "No imponemos herramientas. Seleccionamos cada tecnología según el problema.",
+    v: "No imponemos herramientas. Seleccionamos el lenguaje y la tecnología más adecuada para el desafío específico de tu proyecto, buscando siempre el mejor equilibrio entre rendimiento a largo plazo y costos de infraestructura.",
   },
   {
     k: "Asesoría exhaustiva",
-    v: "Decisiones técnicas basadas en tus objetivos de negocio.",
+    v: "Las decisiones técnicas se toman pensando en tus metas comerciales. Nuestro objetivo es actuar como un socio tecnológico estratégico que te acompañe y oriente a lo largo de todo el proceso de transformación y desarrollo digital.",
   },
   {
     k: "Rendimiento y escala",
-    v: "Arquitecturas pensadas para crecer sin reescribir desde cero.",
+    v: "Diseñamos arquitecturas enfocadas en crecer a la par de tu negocio, evitando la necesidad de reescribir todo desde cero en el futuro. Construimos soluciones robustas, capaces de gestionar altos volúmenes de tráfico con tiempos de respuesta excepcionales.",
   },
 ]
 
