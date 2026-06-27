@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'akka - Desarrollo de Software a Medida y Soluciones IA',
   description:
-    'Especialistas en ingeniería de software y desarrollo a medida. Diseñamos sistemas robustos y escalables que resuelven problemas complejos y optimizan la operación diaria de tu empresa.',
+    'Especialistas en ingeniería de software y desarrollo a medida. Diseñamos sistemas que resuelven problemas complejos y optimizan la operación de tu empresa.',
   generator: 'v0.app',
   icons: {
     icon: [
