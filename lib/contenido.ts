@@ -272,3 +272,4 @@ export const RUBROS = [
 
 export const EMAIL = "alvaro.ramayo@akka.com.ar"
 export const URL_SITIO = "https://akka.com.ar"
+export const WHATSAPP = `https://wa.me/5491159796579?text=${encodeURIComponent("Hola akka, quiero consultar por una página para mi negocio.")}`

@@ -76,3 +76,4 @@ nav{position:absolute;left:0;right:0;top:100%;background:var(--paper);padding:1.
 @media(max-width:520px){.process ol{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .cf-turnstile:empty{display:none}.error{color:#b00020}.btn:disabled{opacity:.6;cursor:wait}
+.wa{margin-top:1.8rem}

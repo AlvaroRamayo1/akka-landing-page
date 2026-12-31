@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react"
 import Script from "next/script"
 import { submitContactForm } from "@/app/actions/contact"
-import { EMAIL, SERVICIOS } from "@/lib/contenido"
+import { EMAIL, SERVICIOS, WHATSAPP } from "@/lib/contenido"
 
 export function Contacto({ servicio }: { servicio?: string }) {
   const [enviando, setEnviando] = useState(false)
@@ -55,6 +55,7 @@ export function Contacto({ servicio }: { servicio?: string }) {
         <div>
           <h2>Contanos sobre tu negocio</h2>
           <p>Te respondemos en menos de 48 horas con una primera recomendación. No hace falta que sepas de tecnología.</p>
+          <p className="wa"><a className="btn" href={WHATSAPP} target="_blank" rel="noopener">Escribinos por WhatsApp</a></p>
         </div>
         <form onSubmit={enviar}>
           <label>Tu nombre<input name="name" autoComplete="name" required /></label>
