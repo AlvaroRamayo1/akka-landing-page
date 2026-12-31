@@ -10,15 +10,13 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <section className="hero">
-        <div className="wrap split">
-          <div>
-            <h1>Tu negocio, con una página que trae consultas</h1>
-            <p className="lead">Diseñamos landing pages, sitios, tiendas online y sistemas para comercios, profesionales, freelancers y pymes.</p>
-            <div className="actions">
-              <a className="btn" href="#contacto">Pedir presupuesto</a>
-              <a className="link" href="#servicios">Ver servicios</a>
-            </div>
+      <section className="hero home">
+        <div className="wrap">
+          <h1>Tu negocio, con una página que trae consultas</h1>
+          <p className="lead">Diseñamos landing pages, sitios, tiendas online y sistemas para comercios, profesionales, freelancers y pymes.</p>
+          <div className="actions">
+            <a className="btn" href="#contacto">Pedir presupuesto</a>
+            <a className="link" href="#servicios">Ver servicios</a>
           </div>
           <Demo />
         </div>
