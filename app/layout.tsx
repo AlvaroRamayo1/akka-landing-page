@@ -1,52 +1,31 @@
-import { Analytics } from '@vercel/analytics/next'
-import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
-import { GoogleAnalytics } from '@next/third-parties/google'
-import './globals.css'
-
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
+import { Analytics } from "@vercel/analytics/next"
+import { GoogleAnalytics } from "@next/third-parties/google"
+import type { Metadata, Viewport } from "next"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
+import { URL_SITIO } from "@/lib/contenido"
+import "./globals.css"
 
 export const metadata: Metadata = {
-  title: 'akka - Desarrollo de Software a Medida y Soluciones IA',
+  metadataBase: new URL(URL_SITIO),
+  title: "akka | Páginas web, landing pages y software para negocios",
   description:
-    'Especialistas en ingeniería de software y desarrollo a medida. Diseñamos sistemas que resuelven problemas complejos y optimizan la operación de tu empresa.',
-  generator: 'akka',
-  icons: {
-    icon: [
-      {
-        url: '/square.png',
-      },
-    ],
-    apple: '/square.png',
-  },
+    "Diseño de landing pages, sitios web, tiendas online y software a medida para comercios, profesionales y pymes en Argentina.",
+  icons: { icon: "/icon.svg", apple: "/square.png" },
+  openGraph: { type: "website", locale: "es_AR", siteName: "akka" },
 }
 
-export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
-}
+export const viewport: Viewport = { colorScheme: "light", themeColor: "#2b3fd6" }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} bg-background`}
-    >
-      <body className="font-sans antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
-
+    <html lang="es-AR">
+      <body>
+        <a className="skip" href="#contenido">Saltar al contenido</a>
+        <Header />
+        <main id="contenido">{children}</main>
+        <Footer />
+        {process.env.NODE_ENV === "production" && <Analytics />}
         <GoogleAnalytics gaId="G-F7VHRW086B" />
       </body>
     </html>
