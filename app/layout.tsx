@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   title: "akka | Páginas web, landing pages y software para negocios",
   description:
     "Diseño de landing pages, sitios web, tiendas online y software a medida para comercios, profesionales y pymes en Argentina.",
-  icons: { icon: "/icon.svg", apple: "/square.png" },
   openGraph: { type: "website", locale: "es_AR", siteName: "akka" },
 }
 
